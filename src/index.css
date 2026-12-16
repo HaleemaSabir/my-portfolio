@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply overflow-x-hidden bg-slate-50 text-slate-600 antialiased dark:bg-charcoal-400 dark:text-slate-300;
+  }
+
+  h1, h2, h3 {
+    @apply text-slate-900 dark:text-white;
+  }
+
+  ::selection {
+    @apply bg-primary-200/60 text-primary-950 dark:bg-primary-900/50 dark:text-primary-100;
+  }
+}
+
+@layer components {
+  .container-section {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .section-label {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary-600 sm:text-sm dark:text-primary-300;
+  }
+
+  .section-title {
+    @apply mt-3 font-display text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white;
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 dark:border-charcoal-800 dark:bg-charcoal-600;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-primary-700 hover:shadow-md hover:shadow-primary-600/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:bg-primary-500 dark:hover:bg-primary-400 dark:focus-visible:ring-offset-charcoal-400;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-all duration-200 hover:border-primary-400 hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:border-charcoal-900 dark:bg-charcoal-600 dark:text-slate-200 dark:hover:border-primary-500 dark:hover:bg-charcoal-700 dark:focus-visible:ring-offset-charcoal-400;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-primary-200/80 bg-primary-50 px-3 py-1 font-mono text-xs font-medium text-primary-800 dark:border-primary-900/60 dark:bg-primary-950/40 dark:text-primary-200;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 dark:border-charcoal-900 dark:bg-charcoal-600 dark:text-white dark:placeholder-slate-500;
+  }
+
+  .icon-tile {
+    @apply flex h-11 w-11 items-center justify-center rounded-xl bg-primary-100 text-primary-700 dark:bg-primary-950/50 dark:text-primary-300;
+  }
+}
