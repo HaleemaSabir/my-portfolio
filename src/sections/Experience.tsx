@@ -1,4 +1,3 @@
-import { Briefcase } from 'lucide-react';
 import { experience } from '../data/portfolio';
 import { Reveal, SectionHeading } from '../components/Section';
 

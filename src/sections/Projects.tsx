@@ -6,11 +6,6 @@ import { Reveal, SectionHeading } from '../components/Section';
 function AbstractCover({ seedName }: { seedName: string }) {
   // Deterministic pseudo-random layout so each repo gets a stable, unique cover.
   const seed = Array.from(seedName).reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-  const shapes = [
-    { left: `${8 + (seed % 20)}%`, top: `${15 + (seed % 25)}%`, size: 40 + (seed % 40), rotate: seed % 60 },
-    { left: `${45 + (seed % 15)}%`, top: `${10 + (seed % 30)}%`, size: 26 + (seed % 30), rotate: (seed * 2) % 90 },
-    { left: `${25 + (seed % 30)}%`, top: `${55 + (seed % 20)}%`, size: 30 + (seed % 36), rotate: (seed * 3) % 45 },
-  ];
   return (
     <div className="relative h-44 overflow-hidden rounded-t-2xl bg-aubergine-700">
       <svg

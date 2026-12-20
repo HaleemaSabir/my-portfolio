@@ -23,8 +23,7 @@ export interface Repo {
 export const profile = {
   name: 'Haleema Sabir',
   headline: 'Entry-Level Software Developer',
-  // TODO: replace with your real GitHub username so the repository integration works.
-  githubUsername: 'YOUR_GITHUB_USERNAME',
+  githubUsername: 'HaleemaSabir',
   // TODO: replace with your real email address.
   email: 'your.email@example.com',
   // TODO: replace with your real LinkedIn profile URL (or remove).
