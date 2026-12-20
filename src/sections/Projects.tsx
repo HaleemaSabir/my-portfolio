@@ -1,6 +1,12 @@
 import { Github, ExternalLink, Loader2, AlertTriangle, FolderSearch, Sparkles } from 'lucide-react';
 import { useGitHubRepos } from '../hooks/useGitHubRepos';
-import { featuredProjects, profile, type FeaturedProject, type Repo } from '../data/portfolio';
+import {
+  featuredProjects,
+  excludedRepos,
+  profile,
+  type FeaturedProject,
+  type Repo,
+} from '../data/portfolio';
 import { Reveal, SectionHeading } from '../components/Section';
 
 function AbstractCover({ seedName }: { seedName: string }) {
@@ -141,7 +147,9 @@ export default function Projects() {
     .filter(({ fp, repo }) => repo || fp.repoName);
 
   const featuredNames = new Set(featuredProjects.map((f) => f.repoName.toLowerCase()));
-  const otherRepos = repos.filter((r) => !featuredNames.has(r.name.toLowerCase()));
+  const otherRepos = repos.filter(
+    (r) => !featuredNames.has(r.name.toLowerCase()) && !excludedRepos.includes(r.name)
+  );
 
   return (
     <section id="projects" className="section-pad">
