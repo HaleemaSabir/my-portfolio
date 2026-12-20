@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import GridLines from './components/GridLines';
 import { useTheme } from './hooks/useTheme';
 import Hero from './sections/Hero';
 import About from './sections/About';
@@ -15,7 +16,8 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
-      <main className="flex-1">
+      <main className="relative flex-1">
+        <GridLines />
         <Hero />
         <About />
         <Skills />

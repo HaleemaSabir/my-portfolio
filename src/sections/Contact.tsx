@@ -20,12 +20,13 @@ export default function Contact() {
     <section id="contact" className="section-pad">
       <div className="container-section">
         <SectionHeading
+          number="06"
           label="Contact"
           title="Let's work together"
           description="I'm open to junior developer roles, internships, and interesting projects."
         />
 
-        <div className="mt-12 grid gap-6 sm:mt-14 lg:grid-cols-5">
+        <div className="mt-12 grid gap-6 sm:mt-16 lg:grid-cols-5">
           <Reveal className="lg:col-span-2">
             <div className="card h-full p-6 sm:p-8">
               <h3 className="text-lg font-semibold text-aubergine-700 dark:text-ice-100">Get in touch</h3>

@@ -12,28 +12,46 @@ function AbstractCover({ seedName }: { seedName: string }) {
     { left: `${25 + (seed % 30)}%`, top: `${55 + (seed % 20)}%`, size: 30 + (seed % 36), rotate: (seed * 3) % 45 },
   ];
   return (
-    <div className="relative h-40 overflow-hidden bg-aubergine-700 sm:h-44">
-      <div className="absolute inset-0 opacity-60">
-        {shapes.map((s, i) => (
-          <div
+    <div className="relative h-44 overflow-hidden rounded-t-2xl bg-aubergine-700">
+      <svg
+        viewBox="0 0 320 176"
+        preserveAspectRatio="xMidYMid slice"
+        className="absolute inset-0 h-full w-full"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d={`M ${20 + (seed % 60)} 176 C ${60 + (seed % 80)} ${120 - (seed % 30)}, ${140 + (seed % 60)} ${100 - (seed % 20)}, ${180 + (seed % 90)} ${30 + (seed % 25)}`}
+          stroke="#EAAA00"
+          strokeWidth="1.1"
+          className="opacity-80"
+        />
+        <path
+          d={`M ${40 + (seed % 50)} 176 C ${90 + (seed % 70)} ${130 - (seed % 25)}, ${180 + (seed % 50)} ${110 - (seed % 30)}, ${230 + (seed % 70)} ${40 + (seed % 30)}`}
+          stroke="#DDE3E8"
+          strokeWidth="0.8"
+          className="opacity-40"
+        />
+        {[
+          { x: 60 + (seed % 120), y: 40 + (seed % 50), r: 12 + (seed % 10) },
+          { x: 150 + (seed % 100), y: 30 + (seed % 60), r: 8 + (seed % 8) },
+        ].map((c, i) => (
+          <circle
             key={i}
-            aria-hidden="true"
-            className={i === 1 ? 'absolute rounded-full bg-marigold-400/40' : 'absolute rounded-xl bg-ice-200/15'}
-            style={{
-              left: s.left,
-              top: s.top,
-              width: s.size,
-              height: s.size,
-              transform: `rotate(${s.rotate}deg)`,
-            }}
+            cx={c.x}
+            cy={c.y}
+            r={c.r}
+            stroke={i === 0 ? '#EAAA00' : '#DDE3E8'}
+            strokeWidth="1"
+            className={i === 0 ? 'opacity-90' : 'opacity-40'}
           />
         ))}
-      </div>
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span className="font-mono text-sm font-medium tracking-widest text-marigold-300">
-          {'</>'}
-        </span>
-      </div>
+        <circle cx={60 + (seed % 120)} cy={40 + (seed % 50)} r={4} fill="#EAAA00" className="opacity-90" />
+      </svg>
+      <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.25em] text-ice-200/70">
+        {seedName.length.toString().padStart(2, '0')} — repo
+      </span>
+      <span className="absolute bottom-4 right-4 font-mono text-sm font-medium text-marigold-300">{'</>'}</span>
     </div>
   );
 }
@@ -134,13 +152,14 @@ export default function Projects() {
     <section id="projects" className="section-pad">
       <div className="container-section">
         <SectionHeading
+          number="03"
           label="Projects"
           title="Featured work"
           description="Highlighted repositories from my GitHub, with context on what each project does and why it exists."
         />
 
         {featuredProjects.length > 0 ? (
-          <div className="mt-12 grid gap-6 sm:mt-14 sm:grid-cols-2">
+          <div className="mt-12 grid gap-6 sm:mt-16 lg:grid-cols-2">
             {matchedFeatured.map(({ fp, repo }, idx) => (
               <Reveal key={fp.repoName} delay={(idx % 2) * 100}>
                 <FeaturedCard project={fp} repo={repo} />
@@ -158,10 +177,15 @@ export default function Projects() {
         )}
 
         <div className="mt-16 sm:mt-20">
-          <h3 className="text-center font-display text-2xl font-semibold text-aubergine-700 dark:text-ice-100">
+          <div className="kicker-row">
+            <span className="kicker-number">03b</span>
+            <span className="kicker-label">From GitHub</span>
+            <span className="kicker-rule" />
+          </div>
+          <h3 className="mt-6 font-display text-3xl font-semibold tracking-tight text-aubergine-700 dark:text-ice-100">
             Other GitHub Projects
           </h3>
-          <p className="section-lede mt-2">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted dark:text-ice-200/75">
             Pulled live from my public GitHub repositories — names and descriptions come directly from GitHub.
           </p>
 

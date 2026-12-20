@@ -2,15 +2,20 @@ import type { ReactNode } from 'react';
 import { useReveal } from '../hooks/useReveal';
 
 interface SectionHeadingProps {
+  number: string;
   label: string;
   title: string;
   description?: string;
 }
 
-export function SectionHeading({ label, title, description }: SectionHeadingProps) {
+export function SectionHeading({ number, label, title, description }: SectionHeadingProps) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
-      <p className="section-label">{label}</p>
+    <div>
+      <div className="kicker-row">
+        <span className="kicker-number">({number})</span>
+        <span className="kicker-label">{label}</span>
+        <span className="kicker-rule" />
+      </div>
       <h2 className="section-title">{title}</h2>
       {description ? <p className="section-lede">{description}</p> : null}
     </div>

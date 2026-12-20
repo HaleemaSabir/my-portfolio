@@ -4,25 +4,28 @@ import { Reveal, SectionHeading } from '../components/Section';
 
 export default function Education() {
   return (
-    <section id="education" className="section-pad">
+    <section id="education" className="section-pad relative">
       <div className="container-section">
         <SectionHeading
+          number="05"
           label="Education & Certifications"
           title="Academic background"
           description="The studies and training that shaped how I think about software."
         />
 
-        <div className="mt-12 grid gap-6 sm:mt-14 lg:grid-cols-2">
+        <div className="mt-12 grid gap-6 sm:mt-16 lg:grid-cols-2">
           {education.map((item, idx) => (
             <Reveal key={item.degree} delay={idx * 100}>
-              <div className="card h-full p-6 hover:-translate-y-1 hover:border-marigold-500/60 hover:shadow-md sm:p-8">
+              <div className="card h-full p-6 hover:-translate-y-1 hover:border-marigold-400/60 hover:shadow-md sm:p-8">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <span className="icon-tile">
                     <GraduationCap className="h-5 w-5" />
                   </span>
                   <span className="chip">{item.period}</span>
                 </div>
-                <h3 className="mt-5 text-lg font-semibold text-aubergine-700 dark:text-ice-100">{item.degree}</h3>
+                <h3 className="mt-5 font-display text-xl font-semibold text-aubergine-700 dark:text-ice-100">
+                  {item.degree}
+                </h3>
                 <p className="mt-1 text-sm font-medium text-marigold-600 dark:text-marigold-300">{item.school}</p>
                 <p className="mt-1 text-sm font-semibold text-aubergine-700 dark:text-ice-100">{item.detail}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted dark:text-ice-200/75">{item.details}</p>
@@ -43,7 +46,9 @@ export default function Education() {
               <div className="icon-tile">
                 <BadgeCheck className="h-5 w-5" />
               </div>
-              <h3 className="mt-5 text-lg font-semibold text-aubergine-700 dark:text-ice-100">Certifications</h3>
+              <h3 className="mt-5 font-display text-xl font-semibold text-aubergine-700 dark:text-ice-100">
+                Certifications
+              </h3>
               {certifications.length === 0 ? (
                 <p className="mt-3 text-sm leading-relaxed text-muted dark:text-ice-200/70">
                   No certifications listed yet. This section will be updated as they are earned.

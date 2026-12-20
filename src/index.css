@@ -3,14 +3,18 @@
 @tailwind utilities;
 
 @layer base {
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
   html {
     scroll-behavior: smooth;
   }
 
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
   body {
-    @apply overflow-x-hidden bg-ice-200 text-aubergine-700 antialiased dark:bg-aubergine-700 dark:text-ice-200;
+    @apply overflow-x-hidden bg-ice-200 text-aubergine-800 antialiased dark:bg-aubergine-700 dark:text-ice-200;
   }
 
   h1, h2, h3 {
@@ -18,7 +22,7 @@
   }
 
   ::selection {
-    @apply bg-marigold-200 text-aubergine-800 dark:bg-marigold-400/40 dark:text-ice-100;
+    @apply bg-marigold-300 text-aubergine-800 dark:bg-marigold-400/40 dark:text-ice-100;
   }
 }
 
@@ -31,44 +35,57 @@
     @apply py-20 sm:py-24 lg:py-28;
   }
 
-  .section-label {
-    @apply font-mono text-xs font-medium uppercase tracking-[0.22em] text-marigold-600 sm:text-sm dark:text-marigold-300;
+  /* Editorial kicker row: mono number + uppercase label + hairline rule */
+  .kicker-row {
+    @apply flex items-center gap-4;
+  }
+
+  .kicker-number {
+    @apply font-mono text-xs font-medium tracking-widest text-marigold-600 dark:text-marigold-300;
+  }
+
+  .kicker-label {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.24em] text-muted dark:text-ice-200/70;
+  }
+
+  .kicker-rule {
+    @apply h-px flex-1 bg-ice-300 dark:bg-ice-200/15;
   }
 
   .section-title {
-    @apply mt-3 font-display text-3xl font-semibold tracking-tight text-aubergine-700 sm:text-4xl dark:text-ice-100;
+    @apply mt-6 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-aubergine-700 sm:text-5xl dark:text-ice-100;
   }
 
   .section-lede {
-    @apply mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted dark:text-ice-200/70;
+    @apply mt-5 max-w-xl text-base leading-relaxed text-muted dark:text-ice-200/75;
   }
 
   .card {
-    @apply rounded-2xl border border-aubergine-900/10 bg-white shadow-sm transition-all duration-300 dark:border-ice-200/10 dark:bg-aubergine-600;
+    @apply rounded-2xl border border-ice-300 bg-ice-100 shadow-sm transition-all duration-300 dark:border-ice-200/10 dark:bg-aubergine-600;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-aubergine-700 px-6 py-3 text-sm font-semibold text-ice-50 shadow-sm transition-all duration-200 hover:bg-aubergine-600 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-marigold-400 focus-visible:ring-offset-2 dark:bg-marigold-400 dark:text-aubergine-900 dark:hover:bg-marigold-300 dark:focus-visible:ring-offset-aubergine-700;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-marigold-400 px-7 py-3 text-sm font-semibold text-aubergine-800 shadow-sm transition-all duration-200 hover:bg-marigold-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-aubergine-700 focus-visible:ring-offset-2 dark:focus-visible:ring-marigold-300 dark:focus-visible:ring-offset-aubergine-700;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-aubergine-700/25 bg-transparent px-6 py-3 text-sm font-semibold text-aubergine-700 transition-all duration-200 hover:border-aubergine-700 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-marigold-400 focus-visible:ring-offset-2 dark:border-ice-200/25 dark:text-ice-100 dark:hover:border-ice-200/60 dark:hover:bg-aubergine-600 dark:focus-visible:ring-offset-aubergine-700;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-aubergine-700/30 bg-transparent px-7 py-3 text-sm font-semibold text-aubergine-700 transition-all duration-200 hover:border-aubergine-700 hover:bg-ice-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-marigold-400 focus-visible:ring-offset-2 dark:border-ice-200/30 dark:text-ice-100 dark:hover:border-ice-200/70 dark:hover:bg-aubergine-600 dark:focus-visible:ring-offset-aubergine-700;
   }
 
   .chip {
-    @apply inline-flex items-center rounded-full border border-aubergine-700/15 bg-ice-200/70 px-3 py-1 font-mono text-xs font-medium text-aubergine-700 dark:border-ice-200/15 dark:bg-aubergine-800/70 dark:text-ice-200;
+    @apply inline-flex items-center rounded-full border border-ice-300 bg-ice-100 px-3 py-1 font-mono text-xs font-medium text-aubergine-700 dark:border-ice-200/15 dark:bg-aubergine-800/70 dark:text-ice-200;
   }
 
   .chip-accent {
-    @apply inline-flex items-center rounded-full border border-marigold-400/50 bg-marigold-100 px-3 py-1 font-mono text-xs font-medium text-aubergine-700 dark:border-marigold-400/30 dark:bg-marigold-400/10 dark:text-marigold-200;
+    @apply inline-flex items-center rounded-full border border-marigold-400/60 bg-marigold-100 px-3 py-1 font-mono text-xs font-medium text-aubergine-700 dark:border-marigold-400/30 dark:bg-marigold-400/10 dark:text-marigold-200;
   }
 
   .input-field {
-    @apply w-full rounded-xl border border-aubergine-700/20 bg-white px-4 py-3 text-sm text-aubergine-800 placeholder-muted-light transition-colors focus:border-marigold-500 focus:outline-none focus:ring-2 focus:ring-marigold-400/30 dark:border-ice-200/20 dark:bg-aubergine-800 dark:text-ice-100 dark:placeholder-ice-200/40;
+    @apply w-full rounded-xl border border-ice-300 bg-ice-100 px-4 py-3 text-sm text-aubergine-800 placeholder-muted-light transition-colors focus:border-marigold-400 focus:outline-none focus:ring-2 focus:ring-marigold-400/30 dark:border-ice-200/20 dark:bg-aubergine-800 dark:text-ice-100 dark:placeholder-ice-200/40;
   }
 
   .icon-tile {
-    @apply flex h-11 w-11 items-center justify-center rounded-xl bg-aubergine-100 text-aubergine-700 dark:bg-aubergine-800 dark:text-marigold-300;
+    @apply flex h-11 w-11 items-center justify-center rounded-xl bg-aubergine-700 text-marigold-300 dark:bg-marigold-400/10 dark:text-marigold-300;
   }
 
   .link-accent {
