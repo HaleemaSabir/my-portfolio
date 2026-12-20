@@ -10,15 +10,15 @@
   }
 
   body {
-    @apply overflow-x-hidden bg-slate-50 text-slate-600 antialiased dark:bg-charcoal-400 dark:text-slate-300;
+    @apply overflow-x-hidden bg-ice-200 text-aubergine-700 antialiased dark:bg-aubergine-700 dark:text-ice-200;
   }
 
   h1, h2, h3 {
-    @apply text-slate-900 dark:text-white;
+    @apply text-aubergine-700 dark:text-ice-100;
   }
 
   ::selection {
-    @apply bg-primary-200/60 text-primary-950 dark:bg-primary-900/50 dark:text-primary-100;
+    @apply bg-marigold-200 text-aubergine-800 dark:bg-marigold-400/40 dark:text-ice-100;
   }
 }
 
@@ -32,34 +32,46 @@
   }
 
   .section-label {
-    @apply font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary-600 sm:text-sm dark:text-primary-300;
+    @apply font-mono text-xs font-medium uppercase tracking-[0.22em] text-marigold-600 sm:text-sm dark:text-marigold-300;
   }
 
   .section-title {
-    @apply mt-3 font-display text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white;
+    @apply mt-3 font-display text-3xl font-semibold tracking-tight text-aubergine-700 sm:text-4xl dark:text-ice-100;
+  }
+
+  .section-lede {
+    @apply mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted dark:text-ice-200/70;
   }
 
   .card {
-    @apply rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 dark:border-charcoal-800 dark:bg-charcoal-600;
+    @apply rounded-2xl border border-aubergine-900/10 bg-white shadow-sm transition-all duration-300 dark:border-ice-200/10 dark:bg-aubergine-600;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-primary-700 hover:shadow-md hover:shadow-primary-600/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:bg-primary-500 dark:hover:bg-primary-400 dark:focus-visible:ring-offset-charcoal-400;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-aubergine-700 px-6 py-3 text-sm font-semibold text-ice-50 shadow-sm transition-all duration-200 hover:bg-aubergine-600 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-marigold-400 focus-visible:ring-offset-2 dark:bg-marigold-400 dark:text-aubergine-900 dark:hover:bg-marigold-300 dark:focus-visible:ring-offset-aubergine-700;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-all duration-200 hover:border-primary-400 hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:border-charcoal-900 dark:bg-charcoal-600 dark:text-slate-200 dark:hover:border-primary-500 dark:hover:bg-charcoal-700 dark:focus-visible:ring-offset-charcoal-400;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-aubergine-700/25 bg-transparent px-6 py-3 text-sm font-semibold text-aubergine-700 transition-all duration-200 hover:border-aubergine-700 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-marigold-400 focus-visible:ring-offset-2 dark:border-ice-200/25 dark:text-ice-100 dark:hover:border-ice-200/60 dark:hover:bg-aubergine-600 dark:focus-visible:ring-offset-aubergine-700;
   }
 
   .chip {
-    @apply inline-flex items-center rounded-full border border-primary-200/80 bg-primary-50 px-3 py-1 font-mono text-xs font-medium text-primary-800 dark:border-primary-900/60 dark:bg-primary-950/40 dark:text-primary-200;
+    @apply inline-flex items-center rounded-full border border-aubergine-700/15 bg-ice-200/70 px-3 py-1 font-mono text-xs font-medium text-aubergine-700 dark:border-ice-200/15 dark:bg-aubergine-800/70 dark:text-ice-200;
+  }
+
+  .chip-accent {
+    @apply inline-flex items-center rounded-full border border-marigold-400/50 bg-marigold-100 px-3 py-1 font-mono text-xs font-medium text-aubergine-700 dark:border-marigold-400/30 dark:bg-marigold-400/10 dark:text-marigold-200;
   }
 
   .input-field {
-    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 dark:border-charcoal-900 dark:bg-charcoal-600 dark:text-white dark:placeholder-slate-500;
+    @apply w-full rounded-xl border border-aubergine-700/20 bg-white px-4 py-3 text-sm text-aubergine-800 placeholder-muted-light transition-colors focus:border-marigold-500 focus:outline-none focus:ring-2 focus:ring-marigold-400/30 dark:border-ice-200/20 dark:bg-aubergine-800 dark:text-ice-100 dark:placeholder-ice-200/40;
   }
 
   .icon-tile {
-    @apply flex h-11 w-11 items-center justify-center rounded-xl bg-primary-100 text-primary-700 dark:bg-primary-950/50 dark:text-primary-300;
+    @apply flex h-11 w-11 items-center justify-center rounded-xl bg-aubergine-100 text-aubergine-700 dark:bg-aubergine-800 dark:text-marigold-300;
+  }
+
+  .link-accent {
+    @apply inline-flex items-center gap-1.5 text-sm font-medium text-aubergine-700 transition-colors hover:text-marigold-600 dark:text-ice-200 dark:hover:text-marigold-300;
   }
 }

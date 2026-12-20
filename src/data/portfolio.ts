@@ -1,38 +1,47 @@
-export interface Project {
-  title: string;
-  description: string;
-  stack: string[];
-  github: string;
-  demo?: string;
-  image: string;
+export interface FeaturedProject {
+  repoName: string;
+  displayName?: string;
+  overview: string;
+  problem: string;
+  features: string[];
+  tech: string[];
+  demoUrl?: string;
+}
+
+export interface Repo {
+  id: number;
+  name: string;
+  description: string | null;
+  html_url: string;
+  homepage: string | null;
+  topics: string[];
+  language: string | null;
+  pushed_at: string;
+  stargazers_count: number;
 }
 
 export const profile = {
   name: 'Haleema Sabir',
-  title: 'Entry-Level Software Developer',
-  tagline:
-    'I build clean, reliable web applications and enjoy turning ideas into working software with JavaScript, React, and Node.js.',
-  location: 'Rawalpindi, Pakistan',
-  email: 'haleema.sabir@example.com',
-  cvUrl: '#',
-  socials: {
-    github: 'https://github.com',
-    linkedin: 'https://linkedin.com',
-    twitter: 'https://twitter.com',
-  },
+  headline: 'Entry-Level Software Developer',
+  // TODO: replace with your real GitHub username so the repository integration works.
+  githubUsername: 'YOUR_GITHUB_USERNAME',
+  // TODO: replace with your real email address.
+  email: 'your.email@example.com',
+  // TODO: replace with your real LinkedIn profile URL (or remove).
+  linkedin: 'https://www.linkedin.com/in/your-handle',
+  location: 'Pakistan',
+  introduction:
+    'I am a Software Engineering graduate with a strong academic record and a genuine interest in building useful software applications — from web interfaces to the logic behind them.',
+  introductionDetail:
+    'I enjoy turning ideas into working products, and I care about writing clean, maintainable code that other people can read and build on.',
 };
 
 export const about = {
-  background:
-    'I am a Software Engineering graduate from PMAS Arid Agriculture University Rawalpindi with a strong academic record (CGPA 3.46/4.00). I enjoy the whole journey of a product, from sketching an interface to wiring up the logic behind it, and I care about writing code that other people can read and maintain.',
-  goals:
-    'My goal is to join a collaborative engineering team where I can contribute to real products, learn from experienced developers, and grow into a dependable full-stack developer.',
-  interests: ['Web development', 'Artificial intelligence', 'Software engineering'],
-  educationHighlights: [
-    'BS Software Engineering, PMAS Arid Agriculture University Rawalpindi',
-    'CGPA 3.46 / 4.00',
-    'Focus areas: web development and AI',
+  paragraphs: [
+    'I completed my BS in Software Engineering at PMAS Arid Agriculture University Rawalpindi with a CGPA of 3.46/4.00. My degree gave me a solid grounding in software design, data structures, algorithms, databases, and web engineering.',
+    'Alongside my studies I developed a focus on web development and AI, and I built semester and personal projects with JavaScript, Java, React, Node.js, and SQL. I am now looking for a junior developer role where I can contribute to real products and grow under experienced engineers.',
   ],
+  interests: ['Web development', 'Artificial intelligence', 'Software engineering'],
 };
 
 export const skillGroups = [
@@ -58,84 +67,20 @@ export const skillGroups = [
   },
 ];
 
-export const projects: Project[] = [
-  {
-    title: 'DevCollab',
-    description:
-      'A real-time collaboration board where developers share snippets, comment, and vote. Built with a React frontend and an Express API backed by MongoDB.',
-    stack: ['React', 'Node.js', 'Express', 'MongoDB'],
-    github: 'https://github.com',
-    demo: '#',
-    image:
-      'https://images.pexels.com/photos/6424583/pexels-photo-6424583.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  },
-  {
-    title: 'TaskFlow API',
-    description:
-      'A RESTful task-management API with authentication, role-based access, and pagination, built with Node.js and a SQL database.',
-    stack: ['Node.js', 'Express', 'SQL', 'JWT'],
-    github: 'https://github.com',
-    image:
-      'https://images.pexels.com/photos/34803998/pexels-photo-34803998.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  },
-  {
-    title: 'ShopLite Storefront',
-    description:
-      'A responsive e-commerce storefront with a product catalog, cart, and checkout flow, focused on clean component design and accessibility.',
-    stack: ['React', 'JavaScript', 'Tailwind CSS'],
-    github: 'https://github.com',
-    demo: '#',
-    image:
-      'https://images.pexels.com/photos/92905/pexels-photo-92905.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  },
-  {
-    title: 'PathFinder Visualizer',
-    description:
-      'An interactive tool that animates shortest-path algorithms on a grid, helping students see how the algorithms work step by step.',
-    stack: ['React', 'JavaScript', 'Tailwind CSS'],
-    github: 'https://github.com',
-    image:
-      'https://images.pexels.com/photos/41691716/pexels-photo-41691716.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  },
-];
-
+// TODO: fill in your real internship history. Nothing here is fabricated —
+// add roles only when you have them, and remove empty arrays safely.
 export const experience = {
-  internships: [
+  roles: [
     {
-      role: 'Software Development Intern',
-      org: 'Placeholder Company',
-      period: 'Summer 2025',
+      role: 'Software Engineering Degree Projects',
+      org: 'PMAS Arid Agriculture University Rawalpindi',
+      period: 'During degree',
       points: [
-        'Built and maintained React dashboard features alongside the engineering team.',
-        'Developed Node.js/Express endpoints and SQL queries for reporting.',
-        'Practiced code reviews, version control, and agile sprints.',
+        'Built semester projects individually and in teams using React, Node.js, and SQL.',
+        'Practiced version control with Git, structured code reviews, and written documentation.',
+        'Applied core computer science coursework to practical, working software.',
       ],
     },
-    {
-      role: 'Web Development Intern',
-      org: 'Placeholder Studio',
-      period: 'Summer 2024',
-      points: [
-        'Shipped responsive marketing pages with React and Tailwind CSS.',
-        'Improved page load performance and mobile usability on key pages.',
-      ],
-    },
-  ],
-  teaching: [
-    {
-      role: 'Peer Tutor - Programming Fundamentals',
-      org: 'PMAS Arid Agriculture University',
-      period: '2024 - 2025',
-      points: [
-        'Helped fellow students strengthen fundamentals in Java and problem solving.',
-        'Ran study sessions on Git, debugging, and clean coding habits.',
-      ],
-    },
-  ],
-  certifications: [
-    { name: 'JavaScript Fundamentals', issuer: 'Online course', year: '2024' },
-    { name: 'React - Complete Guide', issuer: 'Online course', year: '2024' },
-    { name: 'SQL for Data & Web', issuer: 'Online course', year: '2023' },
   ],
 };
 
@@ -143,13 +88,41 @@ export const education = [
   {
     degree: 'BS Software Engineering',
     school: 'PMAS Arid Agriculture University Rawalpindi',
-    period: 'CGPA 3.46 / 4.00',
+    period: 'Graduated',
+    detail: 'CGPA 3.46 / 4.00',
     details:
       'Four-year engineering degree covering software design, data structures, algorithms, databases, operating systems, and web engineering, with hands-on semester projects in JavaScript, Java, and SQL.',
     highlights: [
-      'Strong academic record (CGPA 3.46)',
       'Coursework: Web Engineering, Databases, OOP, AI fundamentals',
       'Semester projects in React, Node.js, and SQL',
     ],
   },
 ];
+
+// TODO: replace with your real certifications, or leave empty — the section
+// renders an honest empty state rather than inventing entries.
+export const certifications: { name: string; issuer: string; year: string }[] = [];
+
+// Featured repositories: match `repoName` against your public GitHub repos.
+// Only listed repos appear in "Featured Projects"; every other public repo
+// appears automatically under "Other GitHub Projects".
+export const featuredProjects: FeaturedProject[] = [
+  // {
+  //   repoName: 'your-repo-name',
+  //   overview: 'One-line overview of what the project is.',
+  //   problem: 'The problem it addresses.',
+  //   features: ['Key feature one', 'Key feature two'],
+  //   tech: ['React', 'Node.js'],
+  //   demoUrl: 'https://…', // only if a real deployment exists
+  // },
+];
+
+export const NAV_SECTIONS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
+] as const;

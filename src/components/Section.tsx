@@ -12,9 +12,7 @@ export function SectionHeading({ label, title, description }: SectionHeadingProp
     <div className="mx-auto max-w-2xl text-center">
       <p className="section-label">{label}</p>
       <h2 className="section-title">{title}</h2>
-      {description ? (
-        <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">{description}</p>
-      ) : null}
+      {description ? <p className="section-lede">{description}</p> : null}
     </div>
   );
 }
